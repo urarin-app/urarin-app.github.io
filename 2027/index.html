@@ -13,8 +13,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6840340631, app-argument=urarin://annual/2027">
 <link rel="icon" href="art/08_yasashiku_ouen_lav.png">
-<link rel="stylesheet" href="style.css?v=11">
-<script src="stars.js" defer></script><script src="readings.js" defer></script><script src="pair-data.js" defer></script><script src="app.js?v=10" defer></script><script src="pair-sky.js" defer></script><script src="pair-season.js?v=11" defer></script><script src="pair-guidance.js?v=9" defer></script><script src="pair.js?v=11" defer></script><script src="share-image.js?v=10" defer></script>
+<link rel="stylesheet" href="style.css?v=12">
+<script src="stars.js" defer></script><script src="readings.js" defer></script><script src="pair-data.js" defer></script><script src="app.js?v=10" defer></script><script src="pair-sky.js" defer></script><script src="pair-season.js?v=12" defer></script><script src="pair-guidance.js?v=9" defer></script><script src="astronomy.browser.min.js" defer></script><script src="pair.js?v=12" defer></script><script src="share-image.js?v=12" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -94,25 +94,41 @@
   <h2 id="pairHeading">ふたりの相性占い</h2>
   <p class="pairLead">ふたりの相性は何％？<br>2026年と2027年、恋が動く月をチェック。</p>
   <form id="pairForm" autocomplete="off">
+    <p class="pairRequired">生年月日と性別を選んでね（すべて必須）</p>
     <div class="birthdays">
       <fieldset>
-    <legend>あなた</legend>
-    <div class="fields">
-      <label><select required id="ownMonth" aria-label="あなたの誕生月"><option value="">月</option></select></label>
-      <label><select required id="ownDay" aria-label="あなたの誕生日の日"><option value="">日</option></select></label>
-    </div>
-  </fieldset>
+        <legend>あなた</legend>
+        <div class="fields">
+          <label><select required id="ownYear" aria-label="あなたの生まれた年"><option value="">西暦</option></select></label>
+          <label><select required id="ownMonth" aria-label="あなたの誕生月"><option value="">月</option></select></label>
+          <label><select required id="ownDay" aria-label="あなたの誕生日の日"><option value="">日</option></select></label>
+        </div>
+        <div class="pairGender" role="radiogroup" aria-label="あなたの性別" aria-required="true">
+          <span>性別</span>
+          <label><input type="radio" required name="ownGender" value="female"><span>女性</span></label>
+          <label><input type="radio" required name="ownGender" value="male"><span>男性</span></label>
+          <label><input type="radio" required name="ownGender" value="undisclosed"><span>答えない</span></label>
+        </div>
+      </fieldset>
       <div class="heartOrbit" aria-hidden="true"><svg aria-hidden="true"><use href="#heart"/></svg><svg><use href="#shine"/></svg><svg><use href="#shine"/></svg></div>
       <fieldset>
-    <legend>お相手</legend>
-    <div class="fields">
-      <label><select required id="otherMonth" aria-label="お相手の誕生月"><option value="">月</option></select></label>
-      <label><select required id="otherDay" aria-label="お相手の誕生日の日"><option value="">日</option></select></label>
+        <legend>お相手</legend>
+        <div class="fields">
+          <label><select required id="otherYear" aria-label="お相手の生まれた年"><option value="">西暦</option></select></label>
+          <label><select required id="otherMonth" aria-label="お相手の誕生月"><option value="">月</option></select></label>
+          <label><select required id="otherDay" aria-label="お相手の誕生日の日"><option value="">日</option></select></label>
+        </div>
+        <div class="pairGender" role="radiogroup" aria-label="お相手の性別" aria-required="true">
+          <span>性別</span>
+          <label><input type="radio" required name="otherGender" value="female"><span>女性</span></label>
+          <label><input type="radio" required name="otherGender" value="male"><span>男性</span></label>
+          <label><input type="radio" required name="otherGender" value="undisclosed"><span>答えない</span></label>
+        </div>
+      </fieldset>
     </div>
-  </fieldset>
-    </div>
-    <button class="loveButton" type="submit">ふたりの相性を見る</button>
-    <small>無料・登録不要。誕生日はこのページの中だけで使います。</small>
+    <p id="pairError" role="alert"></p>
+    <button class="loveButton" disabled type="submit">ふたりの相性を見る</button>
+    <small>無料・登録不要。入力内容はこのページ内でのみ使用します。<br>お相手の情報は、了承を得て入力してください。</small>
   </form>
   <div id="pairResult" hidden>
     <div class="pairScore">
@@ -139,7 +155,7 @@
       <p>ふたりの相性に、月ごとの星の動きを重ねました。<br>線が高いほど心が通いやすく、星は各年のチャンス月です。</p>
       <div id="duoOutlook"></div>
     </section>
-    <p class="condition">相性の％は、ふたりの太陽の角度から出した特設限定の目安です。恋が実る確率を表すものではありません。生まれた年や時刻によって星座が変わることがあります。</p>
+    <p class="condition">相性の％はふたりが生まれた日の太陽の角度から読む、特設サイト限定の目安です。日本時間の正午を基準とするため、出生時刻や場所によって星座が変わる場合があります。恋が実る確率を表すものではありません。</p>
     <div class="resultActions">
       <button type="button" class="plain" id="editPair">お相手を変える</button>
       <button type="button" class="share plain" data-pair="yes"><svg aria-hidden="true"><use href="#shareIcon"/></svg>画像でシェア</button>
@@ -179,8 +195,8 @@
 <p>順位はUrarinの「2027年の運勢 誕生日ランキング」に基づく、月日ごとの特集企画です。アプリの個人鑑定に点数をつけたものではありません。</p>
 <p>2027年の総合運は、UrarinのiPhone版1.0.5と同じ計算方法と原稿を用いた冒頭の抜粋です。日本生まれで出生時刻が未入力の場合を想定し、日本時間で生まれた日の中間時点を使っています。1900〜2026年の範囲で、冒頭が変わる誕生日だけ生まれた年をお尋ねします。</p>
 <p>2026年の振り返りは、このサイト限定の月日占いです。2000〜2023年の誕生日の正午（日本時間）の太陽の位置を平均し、2026年の水星・金星・火星・木星・土星との角度から読みました。2月29日はうるう年のみを使っています。</p>
-<p>ふたりの相性占いは特設サイト限定です。2000〜2023年の各誕生月日の正午（日本時間）における太陽の位置を円周上で平均し、ふたりの星座の組み合わせと角度から読みます。％は太陽同士の角度から算出し、ふたりを入れ替えても変わりません。2026年・2027年の恋の流れは、相性の％をもとに、毎日の金星・水星・火星・木星とふたりの太陽との角度を重ねて読みます。気持ちの波が重なる月ほど線が上がり、各年で特に心が通いやすい3か月に星が付きます。2027年の予報では、まず1〜3月の中で最も心が通いやすい月を紹介します。年間のピークが9月以降なら、4〜8月にも距離を縮めるきっかけがあるかを見ます。アプリの毎日の相性・月間鑑定とは計算方法も内容も異なります。</p>
-<p>選んだ生年月日はこのページの中でだけ使われます。順位をシェアすると、表から誕生日がわかる場合があります。占いは娯楽としてお楽しみください。</p></details>
+<p>ふたりの相性占いは特設サイト限定です。ふたりが生まれた日の正午（日本時間）の太陽の位置から星座と相性の％を求めます。ふたりを入れ替えても相性の％は変わりません。2026年・2027年の恋の流れは、ふたりの相性に、毎日の金星・水星・火星とそれぞれの出生時の同じ星との角度、木星と出生時の太陽との角度を重ねて読みます。性別は結果の表示や呼び方に使い、相性の％や運気には影響しません。気持ちの波が重なる月ほど線が上がり、各年で特に心が通いやすい3か月に星が付きます。2027年の予報では、まず1〜3月の中で最も心が通いやすい月を紹介します。年間のピークが9月以降なら、4〜8月にも距離を縮めるきっかけがあるかを見ます。アプリの毎日の相性・月間鑑定とは計算方法も内容も異なります。</p>
+<p>入力した生年月日や性別はこのページ内でのみ使います。相性のシェア画像や文章には生年月日と性別を載せません。順位をシェアすると、表から誕生日がわかる場合があります。占いは娯楽としてお楽しみください。</p></details>
 <div class="footlinks"><a href="https://urarin-app.github.io/">Urarin公式サイト</a><a href="https://urarin-app.github.io/privacy/">プライバシーポリシー</a><a href="https://urarin-app.github.io/terms/">利用規約</a></div><small>© Urarin</small></footer>
 </main>
 <aside id="installBar" aria-label="iPhoneアプリのご案内" hidden>

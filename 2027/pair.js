@@ -25,18 +25,38 @@ const pairAdvice=[
  '好意の表し方に違いが出やすいふたり。言葉を待っていると、小さな気遣いを見落とすことも。「そうしてくれるとうれしい」と伝え合うのが近道です。',
  '相手の意見がはっきりしているほど、自分が合わせればいいと思うことがありそう。まずは小さな希望をひとつ伝えて。違いを楽しめるのがふたりの魅力です。'
 ];
+function todayInJapan(){
+ const now=new Date(Date.now()+9*3600000);
+ return {year:now.getUTCFullYear(),month:now.getUTCMonth()+1,day:now.getUTCDate()};
+}
+function lastBirthDay(year,month,today=todayInJapan()){
+ if(!month)return 31;
+ const days=month===2 && year && !isLeap(year)?28:maxDay[month-1];
+ if(year===today.year && month>=today.month)return month===today.month?today.day:0;
+ return days;
+}
+function birthChart(year,month,day){
+ const today=todayInJapan();
+ if(![year,month,day].every(Number.isInteger)||year<1900||year>today.year||
+    month<1||month>12||day<1||day>lastBirthDay(year,month,today))return null;
+ // Use the same 12:00 JST convention as the personal 2026/2027 transit table.
+ const instant=new Date(Date.UTC(year,month-1,day,3));
+ const longitude=body=>Astronomy.Ecliptic(Astronomy.GeoVector(body,instant,true)).elon;
+ const chart={sun:longitude('Sun'),venus:longitude('Venus'),mercury:longitude('Mercury'),mars:longitude('Mars')};
+ return Object.values(chart).every(value=>value>=0&&value<360)?chart:null;
+}
 // Use the very same rounded percentage shown on the result and in the PNG.
 // The diagnosis and the joint action are mutual. The suggested wording is directional.
 function pairReading(a,b){
- if(!Object.hasOwn(solarBirthday,a)||!Object.hasOwn(solarBirthday,b))return null;
- const first=solarBirthday[a],second=solarBirthday[b];
+ if(!a||!b)return null;
+ const first=a.sun,second=b.sun;
  const self=Math.floor(first/30),other=Math.floor(second/30);
  const gap=Math.abs(first-second),separation=Math.min(gap,360-gap);
  const row=Math.min(self,other),column=Math.abs(self-other);
  const [strength,story]=pairStories[row][column];
  const guide=pairBridges[row][column];
  const note=repairNotes[guide.tag];
- const score=pairPercent(a,b);
+ const score=pairPercent(first,second);
  const signs={tag:guide.tag,own:solarSigns[self],partner:solarSigns[other]};
  if(score<80){
   const quote='「'+(self<=other?guide.fromFirst:guide.fromSecond)+'」';
@@ -71,49 +91,102 @@ function forecastSteps({months,peak}){
 
 let currentPair=null;
 const resultPair=$('#pairResult');
+const pairForm=$('#pairForm');
+const genderTitle={female:'女性',male:'男性',undisclosed:''};
 function dateFields(prefix){
- const month=$('#'+prefix+'Month'),day=$('#'+prefix+'Day');
+ const year=$('#'+prefix+'Year'),month=$('#'+prefix+'Month'),day=$('#'+prefix+'Day');
+ const gender=pairForm.elements.namedItem(prefix+'Gender');
+ const today=todayInJapan();
+ for(let y=today.year;y>=1900;y--)year.add(new Option(y+'年',String(y)));
  for(let i=1;i<=12;i++)month.add(new Option(i+'月',String(i)));
  function setDays(keep){
-   day.length=1;
-   const max=maxDay[Number(month.value)-1]||31;
-   for(let i=1;i<=max;i++)day.add(new Option(i+'日',String(i)));
-   day.value=keep>0&&keep<=max?String(keep):'';
+  day.length=1;
+  const max=lastBirthDay(+year.value,+month.value,today);
+  for(let i=1;i<=max;i++)day.add(new Option(i+'日',String(i)));
+  day.value=keep>0&&keep<=max?String(keep):'';
+ }
+ function setMonths(){
+  for(const option of month.options)option.disabled=+year.value===today.year&&+option.value>today.month;
+  if(month.selectedOptions[0]?.disabled)month.value='';
  }
  setDays(day.value);
  month.addEventListener('change',()=>setDays(day.value));
- return {month,day,read:()=>month.value&&day.value?Number(month.value)*100+Number(day.value):null,
-  set(mm,dd){month.value=mm;setDays(dd)}};
+ year.addEventListener('change',()=>{setMonths();setDays(day.value)});
+ function read(){
+  if(!year.value||!month.value||!day.value||!Object.hasOwn(genderTitle,gender.value))return null;
+  const chart=birthChart(+year.value,+month.value,+day.value);
+  if(!chart)return null;
+  return {chart,gender:gender.value,date:year.value+'年'+month.value+'月'+day.value+'日'};
+ }
+ function set(mm='',dd='',yy=''){
+  year.value=yy;
+  month.value=mm;
+  setMonths();
+  setDays(dd);
+ }
+ function clear(){
+  set();
+  for(const radio of gender)radio.checked=false;
+ }
+ return {year,month,day,read,set,clear};
 }
 const ownBirthday=dateFields('own'),otherBirthday=dateFields('other');
+function resetOutlook(){
+ resultPair.hidden=true;
+ currentPair=null;
+ $('#duoOutlook').replaceChildren();
+ $('#ownDate').textContent=$('#otherDate').textContent='';
+ $('#pairError').textContent='';
+}
 function syncPairBirthday(){
  if(ownBirthday.month.value===m.value&&ownBirthday.day.value===d.value)return;
+ ownBirthday.clear();
  ownBirthday.set(m.value,d.value);
- resultPair.hidden=true;
+ resetOutlook();
 }
 $('#birthday').addEventListener('change',syncPairBirthday);
 $('#birthday').addEventListener('rankpicked',syncPairBirthday);
-$('#pairForm').addEventListener('change',()=>{resultPair.hidden=true});
-$('#pairForm').addEventListener('submit',event=>{
+yearInput.addEventListener('change',()=>{
+ if(ownBirthday.month.value!==m.value||ownBirthday.day.value!==d.value)return;
+ ownBirthday.set(m.value,d.value,yearInput.value);
+ resetOutlook();
+});
+pairForm.addEventListener('change',resetOutlook);
+pairForm.addEventListener('submit',event=>{
  event.preventDefault();
- const a=ownBirthday.read(),b=otherBirthday.read(),pair=pairReading(a,b);
- if(!pair)return;
+ resetOutlook();
+ if(!pairForm.reportValidity())return;
+ if(typeof Astronomy==='undefined'){
+  $('#pairError').textContent='星の計算に必要なデータを読み込めませんでした。ページを再読み込みしてください。';
+  return;
+ }
+ const own=ownBirthday.read(),other=otherBirthday.read();
+ if(!own||!other){
+  $('#pairError').textContent='ふたりの生年月日と性別を確認してください。';
+  return;
+ }
+ const pair=pairReading(own.chart,other.chart);
  const {score}=pair;
- const years=coupleOutlook(pairTransit(a),pairTransit(b),score,pair.tag);
+ const years=coupleOutlook(pairTransit(own.chart),pairTransit(other.chart),score,pair.tag);
+ // Only these display fields are used for the share poster.
  currentPair={score,years,title:pair.title,own:pair.own,partner:pair.partner};
  $('#duoOutlook').replaceChildren(...years.map(flowPanel));
- const fields={pairNumber:score,ownDate:'あなた　'+dayText(a),otherDate:'お相手　'+dayText(b),ownSign:pair.own,otherSign:pair.partner,
-  pairTitle:pair.title,pairBody:pair.body,pairCareHeading:pair.careHeading,pairCare:pair.care,
-  pairQuoteHeading:pair.quoteHeading,pairQuote:pair.quote,pairHint:pair.hint};
+ const person=other.gender==='female'?'彼女':other.gender==='male'?'彼':'あの人';
+ const address=text=>text.replaceAll('あの人',person);
+ const label=(name,info)=>name+(genderTitle[info.gender]?'（'+genderTitle[info.gender]+'）':'')+'\n'+info.date;
+ const fields={pairNumber:score,ownDate:label('あなた',own),otherDate:label('お相手',other),ownSign:pair.own,otherSign:pair.partner,
+  pairTitle:pair.title,pairBody:address(pair.body),pairCareHeading:pair.careHeading,pairCare:address(pair.care),
+  pairQuoteHeading:address(pair.quoteHeading),pairQuote:pair.quote,pairHint:address(pair.hint)};
  for(const [id,value] of Object.entries(fields))$('#'+id).textContent=value;
  resultPair.hidden=false;
  $('#pairTitle').focus({preventScroll:true});
  resultPair.scrollIntoView({block:'start'});
 });
+pairForm.querySelector('.loveButton').disabled=false;
 $('#editPair').addEventListener('click',()=>{
- otherBirthday.set('','');
- resultPair.hidden=true;
- otherBirthday.month.focus({preventScroll:true});
+ otherBirthday.clear();
+ resetOutlook();
+ otherBirthday.year.focus({preventScroll:true});
  $('#aisho').scrollIntoView({block:'start'});
 });
 

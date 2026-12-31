@@ -162,11 +162,24 @@ article p{font-weight:400;line-height:1.96;font-size:1.05rem;letter-spacing:.02e
 #pairHeading{letter-spacing:.04em;color:#713e70}
 .pairLead{margin:10px auto 24px;color:#704665}
 .birthdays,.pairNames{display:flex;align-items:center;justify-content:center;gap:20px}
-.birthdays fieldset{padding:0;border:0;margin:0;min-width:0;flex:1;max-width:274px}
+.birthdays fieldset{padding:0;border:0;margin:0;min-width:0;flex:1;max-width:338px}
 .birthdays legend{color:#62365f;font-size:1.04rem;font-weight:600;margin:auto auto 8px}
-.birthdays .fields{margin:0;gap:10px}
+.birthdays .fields{margin:0;gap:8px;display:grid;grid-template-columns:1.38fr 1fr 1fr}
+.birthdays .fields label{min-width:0}
+.pairRequired{margin:-8px auto 16px;color:#77536b;font-size:.88rem}
+.pairGender{display:grid;grid-template-columns:auto 1fr 1fr 1.35fr;align-items:center;gap:6px;margin:11px 0 0;color:#62365f;font-size:.93rem}
+.pairGender>span{padding-right:5px}
+.pairGender label{position:relative;cursor:pointer;min-width:0}
+.pairGender input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pairGender label span{display:grid;place-items:center;background:#fffcff;border:1px solid #e3cbdc;min-height:44px;border-radius:12px;line-height:1.4;font-weight:550}
+.pairGender input:checked+span{color:#fff;background:#984578;border-color:#984578}
+.pairGender input:focus-visible+span{outline:3px solid #cd8438;outline-offset:3px}
+.pairGender input:hover:not(:checked)+span{border-color:#b65a8c}
+#pairError:not(:empty){color:#932558;font-size:.94rem;margin-top:14px}
+#ownDate,#otherDate{white-space:pre-line;line-height:1.65}
+.birthdays .fields select{font-size:1rem;padding-inline:4px 19px}
 .birthdays select{background:#fffefd;border:1px solid #e6cfdf;color:#65395f;font-size:1.12rem;padding-inline:9px 22px;height:54px;box-shadow:0 3px 8px #46285709}
-.birthdays label:after{right:14px;border-color:#a66d93;width:7px;height:7px}
+.birthdays .fields label:after{right:10px;border-color:#a66d93;width:7px;height:7px}
 .heartOrbit{position:relative;display:grid;place-items:center;color:#e8849f;width:51px;height:49px;font-size:32px}
 .heartOrbit:before{content:"";position:absolute;inset:12px -2px;border:1px solid #d89378;border-radius:50%;transform:rotate(-27deg)}
 .heartOrbit svg{position:relative;filter:drop-shadow(0 2px 5px #ee8a9940)}
@@ -194,12 +207,14 @@ article p{font-weight:400;line-height:1.96;font-size:1.05rem;letter-spacing:.02e
  #pairHeading{font-size:clamp(1.45rem,7vw,1.82rem)}
  .pairLead{font-size:clamp(.86rem,4vw,1rem);margin:9px 0 19px}
  .birthdays{flex-direction:column;gap:12px}
- .birthdays fieldset{display:grid;grid-template-columns:4.3em 1fr;align-items:center;width:100%;max-width:388px}
- .birthdays legend{float:left;margin:0;text-align:left;font-size:.98rem}
+ .birthdays fieldset{width:100%;max-width:388px}
+ .birthdays fieldset+div+fieldset{margin-top:7px}
+ .pairRequired{font-size:.82rem;margin-bottom:12px}
+ .birthdays legend{margin:0 0 6px;text-align:left;font-size:1.01rem}
  .birthdays .heartOrbit{display:none}
  .birthdays label{min-width:0}
  .birthdays select{height:49px;border-radius:13px;font-size:1.02rem}
- .birthdays label:after{right:11px}
+ .pairGender{margin-top:9px}
  .loveButton{font-size:1.07rem;margin:21px auto 15px}
  #pairForm small{font-size:clamp(.72rem,3.23vw,.86rem);text-wrap:balance}
  #pairResult{padding:22px 16px 0;border-radius:18px}
@@ -219,8 +234,10 @@ article p{font-weight:400;line-height:1.96;font-size:1.05rem;letter-spacing:.02e
  .pairJump{margin-top:9px;font-size:.93rem}
 }
 @media(max-width:365px){
- .birthdays fieldset{grid-template-columns:3.8em 1fr}
- .birthdays select{padding-left:2px;font-size:.97rem}
+ .birthdays .fields{gap:5px}
+ .pairGender{font-size:.87rem;gap:5px}
+ .birthdays .fields select{padding-inline:1px 14px;font-size:1rem}
+ .birthdays .fields label:after{right:6px;width:6px;height:6px}
  #pairResult{padding-inline:11px}
  #pairResult .resultActions{gap:12px}
  #pairResult .plain{font-size:.86rem}

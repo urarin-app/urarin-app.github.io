@@ -56,18 +56,19 @@ const pairEase=[96,73,94,62,100,68,88];
 const minimumEase=Math.min(...pairEase);
 const minimumPercent=40;
 const keepFrom=89.5; // The first raw score displayed as 90%.
-function pairPercent(a,b){
- const raw=aspectScale(solarBirthday[a],solarBirthday[b],pairEase);
+function pairPercent(firstSun,secondSun){
+ const raw=aspectScale(firstSun,secondSun,pairEase);
  const gap=Math.max(0,keepFrom-raw)/(keepFrom-minimumEase);
  return Math.round(raw-(minimumEase-minimumPercent)*gap**1.25);
 }
 const transitEase=[1,-.35,.86,-1,1,-.6,-.35];
-function pairTransit(key){
- const sun=solarBirthday[key];
- return pairSky.map(year=>year.map(month=>month.map(days=>{
+// The four columns in pairSky are transiting Venus, Mercury, Mars and Jupiter.
+function pairTransit(chart){
+ const natal=[chart.venus,chart.mercury,chart.mars,chart.sun];
+ return pairSky.map(year=>year.map(month=>month.map((days,column)=>{
   let total=0,peak=0;
   for(const longitude of days){
-   const ease=aspectScale(sun,longitude,transitEase);
+   const ease=aspectScale(natal[column],longitude,transitEase);
    total+=ease;
    if(Math.abs(ease)>Math.abs(peak))peak=ease;
   }

@@ -136,7 +136,7 @@ async function preparePicture(data){
  releasePicture();
  const current=imageGeneration,kind=data.years?'pair':'rank';
  socialPreview.textContent='画像を作っています…';
- $('#imageNote').textContent=kind==='pair'?'画像にはふたりの星座が入ります。誕生日は入りません。':'順位から誕生日がわかる場合があります。';
+ $('#imageNote').textContent=kind==='pair'?'画像にはふたりの星座が入ります。生年月日と性別は入りません。':'順位から誕生日がわかる場合があります。';
  try{
   const [mascot,qr]=await Promise.all([loadSiteImage('art/urarin-smile.jpg'),loadSiteImage('art/'+kind+'-sns.png?v=10')]);
   if(current!==imageGeneration)return;
