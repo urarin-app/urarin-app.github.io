@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6840340631, app-argument=urarin://annual/2027">
 <link rel="icon" href="art/08_yasashiku_ouen_lav.png">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=21">
 <script src="stars.js" defer></script><script src="readings.js?v=16" defer></script><script src="pair-data.js?v=16" defer></script><script src="annual-preview.js?v=16" defer></script><script src="app.js?v=16" defer></script><script src="pair-sky.js" defer></script><script src="pair-season.js?v=16" defer></script><script src="pair-guidance.js?v=16" defer></script><script src="astronomy.browser.min.js" defer></script><script src="pair-intro.js?v=16" defer></script><script src="pair.js?v=19" defer></script><script src="motion.js?v=16" defer></script><script src="share-image.js?v=16" defer></script>
 </head>
 <body>
@@ -23,7 +23,13 @@
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H21M14 5L21 12 14 19" stroke="currentColor" stroke-width="2" fill="none"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M12 3V21M5 14L12 21 19 14" stroke="currentColor" stroke-width="2" fill="none"/></symbol></defs></svg>
 <header id="top"><div class="page mast">
 <a href="#top" class="mark" aria-label="Urarin トップ"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#C9A44C" d="M30 18A15 15 0 1 1 13 1a13 13 0 0 0 17 17Z"/><path fill="currentColor" d="M22 1Q23 8 29 8Q23 9 22 15Q21 9 15 8Q21 7 22 1Z"/></svg>Urarin</a>
-<nav><a href="#list">ランキング</a><a href="#aisho">相性占い</a><a class="navApp" href="#app">アプリ</a><button class="share" aria-label="このページをシェア" type="button"><svg aria-hidden="true"><use href="#shareIcon"/></svg></button></nav>
+<nav aria-label="メイン">
+ <a href="#list" aria-label="誕生日の順位・ランキング"><span class="navFull">ランキング</span><span class="navShort">順位</span></a>
+ <a href="#aisho" aria-label="相性占い">相性<span class="navFull">占い</span></a>
+ <a class="navApp" href="#app">アプリ紹介</a>
+ <button class="share" aria-label="このページをシェア" type="button"><svg aria-hidden="true"><use href="#shareIcon"/></svg></button>
+ <a class="navDownload" href="https://apps.apple.com/jp/app/id6840340631" target="_blank" rel="noopener noreferrer" aria-label="アプリをDL（UrarinをApp Storeで開く）"><img class="artPhoto" src="art/cta-download.jpg" width="2986" height="1280" alt="" aria-hidden="true" draggable="false"><span class="shortLabel">アプリをDL<svg aria-hidden="true"><use href="#download"/></svg></span></a>
+</nav>
 </div></header>
 <main>
 <section class="intro page" aria-labelledby="heroHead">
@@ -50,8 +56,10 @@
  </div>
  <form id="birthday" autocomplete="off">
   <div class="fields"><label><select id="birthYear" aria-label="生まれた年（西暦・任意）"><option value="">年（任意）</option></select></label><label><select id="month" required aria-label="誕生月"><option value="">月</option></select></label><label><select id="day" required aria-label="生まれた日"><option value="">日</option></select></label></div>
-  <div class="bigAction"><button type="submit">私の2027年の順位を見る<svg aria-hidden="true"><use href="#arrow"/></svg></button>
-  <small>無料・登録不要。月日だけでも順位が分かるよ！</small></div>
+  <div class="bigAction"><button type="submit" aria-labelledby="rankCall" aria-describedby="rankHelp">
+    <span id="rankCall">私の2027年の順位を見る</span><small id="rankHelp">無料・登録不要。月日だけでも順位が分かるよ！</small>
+    <img class="artPhoto" src="art/cta-rank.jpg" width="2986" height="1280" alt="" aria-hidden="true" draggable="false">
+   </button></div>
   <a href="#aisho" class="pairJump">あの人との相性も占う<svg aria-hidden="true"><use href="#down"/></svg></a>
  </form>
 </section>
@@ -94,7 +102,7 @@
     </div>
     <small id="annualBasis">アプリ版の冒頭より。<wbr>日本生まれ・出生時刻の入力なしで占ったよ。<wbr>出生地や時刻で結果は変わるよ。</small>
     <p class="nextLine">総合運の続きをもっと見たいなら、<wbr>アプリで無料で読めるよ！</p>
-    <div class="actions"><a class="purple" href="https://apps.apple.com/jp/app/id6840340631" target="_blank" rel="noopener noreferrer">Urarinを無料でダウンロード<svg aria-hidden="true"><use href="#download"/></svg></a>
+    <div class="actions"><a class="purple storeArt" href="https://apps.apple.com/jp/app/id6840340631" target="_blank" rel="noopener noreferrer">Urarinを無料でダウンロード<img class="artPhoto" src="art/cta-download.jpg" width="2986" height="1280" alt="" aria-hidden="true" draggable="false"></a>
     <button class="share plain" data-personal="yes"><svg aria-hidden="true"><use href="#shareIcon"/></svg>順位を画像でシェア</button></div>
     <a class="textLink" href="urarin://annual/2027">アプリで2027年の運勢を開く</a>
    </section>
@@ -197,7 +205,7 @@
    <div>
     <div><h3>この恋、2027年はどう動く？</h3>
     <p>Urarinなら、あなたの2027年の総合運が無料で読めるよ。<wbr><span>ふたりの毎日の相性はプレミアムで！</span></p>
-    <a href="https://apps.apple.com/jp/app/id6840340631" class="purple" target="_blank" rel="noopener noreferrer">Urarinを無料でダウンロード<svg aria-hidden="true"><use href="#download"/></svg></a>
+    <a href="https://apps.apple.com/jp/app/id6840340631" class="purple storeArt" target="_blank" rel="noopener noreferrer">Urarinを無料でダウンロード<img class="artPhoto" src="art/cta-download.jpg" width="2986" height="1280" alt="" aria-hidden="true" draggable="false"></a>
     <small><span>iPhone向け・ダウンロード無料／</span><wbr><span>毎日の相性はプレミアム</span><wbr><span>（月額1,800円・税込）</span></small>
     <small>App Storeで「Urarin」と検索しても見つかるよ</small></div>
 
@@ -219,7 +227,7 @@
 <section id="app">
  <div class="inner"><div><h2><span>2027年、運気が</span><wbr><span>上がるのは何月？</span></h2>
  <p>恋愛運、仕事運、金運。アプリでは、<wbr>3つの運気を1年分のグラフで見比べられるよ。</p>
- <a class="purple" href="https://apps.apple.com/jp/app/id6840340631" target="_blank" rel="noopener noreferrer">Urarinを無料でダウンロード<svg aria-hidden="true"><use href="#download"/></svg></a>
+ <a class="purple storeArt" href="https://apps.apple.com/jp/app/id6840340631" target="_blank" rel="noopener noreferrer">Urarinを無料でダウンロード<img class="artPhoto" src="art/cta-download.jpg" width="2986" height="1280" alt="" aria-hidden="true" draggable="false"></a>
  <small>iPhone向け・アプリ内課金あり</small><a class="textLink" href="urarin://annual/2027">アプリで2027年の運勢を開く</a>
  </div><figure class="storeQR"><img src="art/app-store.png" alt="UrarinのApp StoreページのQRコード" width="123" height="123"><figcaption>iPhoneで読み取る</figcaption></figure></div>
 </section>
