@@ -132,6 +132,7 @@ function dateFields(prefix){
 }
 const ownBirthday=dateFields('own'),otherBirthday=dateFields('other');
 function resetOutlook(){
+ $('#tweetPair').removeAttribute('href');
  resultPair.hidden=true;
  currentPair=null;
  $('#duoOutlook').replaceChildren();
@@ -177,6 +178,10 @@ pairForm.addEventListener('submit',event=>{
   pairTitle:pair.title,pairBody:address(pair.body),pairCareHeading:pair.careHeading,pairCare:address(pair.care),
   pairQuoteHeading:address(pair.quoteHeading),pairQuote:pair.quote,pairHint:address(pair.hint)};
  for(const [id,value] of Object.entries(fields))$('#'+id).textContent=value;
+ const intent=new URL('https://x.com/intent/tweet');
+ intent.searchParams.set('text','あの人との相性は'+score+'％だった！\n「'+pair.title+'」\n\nみんなは何％？ #Urarin');
+ intent.searchParams.set('url',document.querySelector('link[rel="canonical"]').href+'#aisho');
+ $('#tweetPair').href=intent.href;
  $('#pairStart').hidden=true;
  resultPair.hidden=false;
  revealPairInk(resultPair);
