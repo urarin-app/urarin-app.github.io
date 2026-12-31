@@ -59,6 +59,16 @@ function pairReading(a,b){
   careHeading:'すれ違いを防ぐには',quoteHeading:'あの人に響くひと言'};
 }
 
+// Preview the year's first steps without changing the annual ranking or share image.
+function forecastSteps({months,peak}){
+ const strongest=list=>list.reduce((best,m)=>m.level>best.level?m:best);
+ const first=strongest(months.slice(0,3));
+ if(peak.month<9)return [first];
+ // A later peak can leave a long gap. Only highlight genuine openings in between.
+ const springSummer=months.slice(3,8).filter(m=>m.tone==='bright'||m.tone==='bridge');
+ return springSummer.length?[first,strongest(springSummer)]:[first];
+}
+
 let currentPair=null;
 const resultPair=$('#pairResult');
 function dateFields(prefix){
@@ -116,10 +126,13 @@ function flowPanel(flow){
  const dots=months.map((entry,i)=>[12+i*24,110-entry.level*94]);
  const points=dots.map(p=>p.join(',')).join(' ');
  const fillID='wash'+year;
+ const overview=`<p class="duoOverview">${flow.summary}</p>`;
+ const monthReading=(m,kind)=>`<div class="${kind}"><h5><b>${m.month}月</b>${m.title}${m.top?'<em aria-label="注目月">★</em>':''}</h5><p>${m.text}</p></div>`;
+ const forecast=year===2027;
  const star=(x,y)=>'<path d="M0 -8 2.5 -2.6 8 -2 4 2 5 7.5 0 4.8 -5 7.5 -4 2 -8 -2 -2.5 -2.6Z" transform="translate('+x+' '+y+')" fill="#f8c757" stroke="#8b5112" stroke-width=".85"/>';
  panel.innerHTML=`
   <h4><b>${year}年</b>${year===2026?'の振り返り':'の予報'}</h4>
-  <p class="duoOverview">${flow.summary}</p>
+  ${forecast?forecastSteps(flow).map(m=>monthReading(m,'duoStep')).join(''):overview}
   <figure>
    <svg class="duoPlot" viewBox="0 0 288 118" role="img" aria-label="${year}年の恋の流れ。星の月は${flow.highlights.join('月、')}月。最も心が通いやすいのは${peak.month}月。">
     <defs><linearGradient id="${fillID}" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".23"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
@@ -130,13 +143,14 @@ function flowPanel(flow){
    </svg>
    <figcaption aria-label="${label}">${months.map(m=>'<span'+(m.top?' class="focusMonth"':'')+'>'+m.month+'</span>').join('')}</figcaption>
   </figure>
-  <div class="duoPeak"><b>${peak.month}月</b><strong>${peak.title}</strong></div>
-  <p class="peakText">${peak.text}</p>
+  ${forecast?overview:`<div class="duoPeak"><b>${peak.month}月</b><strong>${peak.title}</strong></div>
+  <p class="peakText">${peak.text}</p>`}
   <details>
    <summary><span>${year}年の12か月を読む</span><span>月ごとの鑑定を閉じる</span></summary>
-   ${months.map(m=>`<div class="duoRow"><h5><b>${m.month}月</b>${m.title}${m.top?'<em aria-label="注目月">★</em>':''}</h5><p>${m.text}</p></div>`).join('')}
+   ${months.map(m=>monthReading(m,'duoRow')).join('')}
   </details>`;
  const details=panel.querySelector('details');
- details.ontoggle=()=>{panel.querySelector('.peakText').hidden=details.open};
+ const peakText=panel.querySelector('.peakText');
+ if(peakText)details.ontoggle=()=>{peakText.hidden=details.open};
  return panel;
 }

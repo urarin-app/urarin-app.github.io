@@ -204,15 +204,22 @@ function yearMessage(score,y,best,low,tag){
   if(score<90)return best+'月は、一緒に楽しみたいことが次々と浮かびやすかった頃。'+low+'月は、言わなくても伝わると思ったことほど、言葉が大切な時期でした。';
   return best+'月は、同じタイミングで同じことを考えるような、ふたりの息の合い方が際立つ月でした。'+low+'月は、少し立ち止まって相手の気持ちを確かめたい時期でした。';
  }
- if(score<60){
-  const caution=low+'月は、'+risk+'。';
-  const chance=best+'月は'+(score<50?'歩み寄るチャンス。':'気持ちを確かめ合う好機。')+action+'。';
-  return low<best?caution+chance:chance+caution;
- }
- if(score<70)return low+'月は、'+risk+'。ふたりの歩幅がそろいやすい'+best+'月に、'+action+'。';
- if(score<80)return best+'月は、'+opening+'のにぴったり。'+low+'月は少しペースを落とし、お互いの都合を確かめ合うと安心です。';
- if(score<90)return best+'月は、楽しみにしていたことを実現する好機。'+low+'月に考えが分かれたら、お互いがどこをいちばん楽しみにしているか話してみて。';
- return best+'月は、相手も同じことを望んでいたと気づけそう。ふたりで叶えたいことを話してみて。'+low+'月は、何げない気遣いに気づいたときこそ、感謝のひと言を。';
+ const inOrder=(chance,caution)=>low<best?caution+chance:chance+caution;
+ if(score<60)return inOrder(
+  best+'月は'+(score<50?'歩み寄るチャンス。':'気持ちを確かめ合う好機。')+action+'。',
+  low+'月は、'+risk+'。');
+ if(score<70)return inOrder(
+  'ふたりの歩幅がそろいやすい'+best+'月に、'+action+'。',
+  low+'月は、'+risk+'。');
+ if(score<80)return inOrder(
+  best+'月は、'+opening+'のにぴったり。',
+  low+'月は少しペースを落とし、お互いの都合を確かめ合うと安心です。');
+ if(score<90)return inOrder(
+  best+'月は、楽しみにしていたことを実現する好機。',
+  low+'月に考えが分かれたら、お互いがどこをいちばん楽しみにしているか話してみて。');
+ return inOrder(
+  best+'月は、相手も同じことを望んでいたと気づけそう。ふたりで叶えたいことを話してみて。',
+  low+'月は、何げない気遣いに気づいたときこそ、感謝のひと言を。');
 }
 
 // For the turning points, favour the same relationship theme as the main reading.

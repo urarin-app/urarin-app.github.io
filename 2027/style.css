@@ -255,8 +255,8 @@ article p{font-weight:400;line-height:1.96;font-size:1.05rem;letter-spacing:.02e
 .duoPanel .focusMonth{font-weight:750;color:var(--accent)}
 .duoPanel figcaption:after{content:"月";position:absolute;right:-1em;bottom:1px;font-size:.76rem}
 .duoPanel figcaption{position:relative}
-.duoPanel .duoPeak,.duoRow h5{margin:0 0 8px;display:flex;align-items:center;gap:9px;text-align:left;font-size:1.04rem;color:var(--accent);font-weight:650;line-height:1.55}
-.duoPanel .duoPeak b,.duoRow b{font-weight:650;padding:.13em .62em;border-radius:7px;flex-shrink:0;font-size:.94rem;background:var(--faint)}
+.duoPanel .duoPeak,.duoPanel h5{margin:0 0 8px;display:flex;align-items:center;gap:9px;text-align:left;font-size:1.04rem;color:var(--accent);font-weight:650;line-height:1.55}
+.duoPanel .duoPeak b,.duoPanel h5 b{font-weight:650;padding:.13em .62em;border-radius:7px;flex-shrink:0;font-size:.94rem;background:var(--faint)}
 .duoPanel p{font-size:1rem;line-height:1.82;text-align:left}
 .duoPanel details{margin:12px 0 0;padding:0;background:none;border:0}
 .duoPanel summary{display:flex;justify-content:center;align-items:center;gap:11px;min-height:46px;margin:0;padding:9px 4px;background:var(--faint);color:var(--accent);border-radius:12px;list-style:none;font-size:.94rem;font-weight:600;text-align:center}
@@ -266,7 +266,10 @@ article p{font-weight:400;line-height:1.96;font-size:1.05rem;letter-spacing:.02e
 .duoPanel details:not([open]) summary span+span,.duoPanel details[open] summary span:first-child{display:none}
 .duoRow{padding:18px 0;border-bottom:1px solid #efe6ef}
 .duoRow:last-child{border-bottom:none;padding-bottom:0}
-.duoRow em{color:#ae7016;font-style:normal;font-size:1rem}
+.duoStep{max-width:460px;margin:15px auto 0}
+.duoStep p{text-wrap:pretty}
+.duoStep+.duoStep{margin-top:18px}
+.duoPanel h5 em{color:#ae7016;font-style:normal;font-size:1rem}
 #pairResult .condition{max-width:42rem;text-align:left}
 #shareSheet{padding:20px clamp(14px,4vw,26px);width:min(440px,94%);max-width:none;max-height:94vh;max-height:94dvh;overscroll-behavior:contain;text-align:center}
 #shareSheet form{position:sticky;top:0;height:0;z-index:2}
@@ -287,9 +290,9 @@ article p{font-weight:400;line-height:1.96;font-size:1.05rem;letter-spacing:.02e
  #duoOutlook{grid-template-columns:1fr;gap:25px}
  .duoPanel+.duoPanel{padding-top:21px;border-top:1px solid #f1e6f2}
  .duoPanel figure{margin-inline:3px}
- .duoPanel .duoPeak,.duoRow h5{gap:7px;font-size:1rem}
+ .duoPanel .duoPeak,.duoPanel h5{gap:7px;font-size:1rem}
  .duoPanel figcaption{font-size:clamp(.78rem,3.65vw,.9rem)}
- .duoPanel .duoPeak b,.duoRow b{font-size:.89rem;padding:.18em .48em}
+ .duoPanel .duoPeak b,.duoPanel h5 b{font-size:.89rem;padding:.18em .48em}
  .duoYears>p{font-size:.9rem;text-wrap:balance}
  .shareSpot{margin-bottom:19px}
  .makeImage{width:min(100%,330px);padding-inline:10px}
