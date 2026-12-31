@@ -4,26 +4,26 @@ const solarSigns=['牡羊座','牡牛座','双子座','蟹座','獅子座','乙�
 // Each line is addressed to the reader and selected for the person they chose.
 const partnerWords=[
  ['「それ、私も一緒にやってみたい！」','あの人の心が弾むのは、楽しみなことにすぐ乗ってもらえたとき。誘われるのを待つより、あなたのほうから一緒に楽しみたい気持ちを見せてみて。'],
- ['「こないだ教えてくれたの、すごくよかった」','好きなものを覚えていてもらえると、じんわりうれしくなる人です。気に入ったところをひとつ添えると、次は一緒に、という話も出やすくなります。'],
- ['「これ、あなたならどうする？」','あの人にとって、自分の考えに興味を持ってもらえるのはうれしいこと。答えを聞いたら、あなたの意見も返してみて。違いがそのまま話の種になります。'],
- ['「あのとき、そばにいてくれて心強かった」','さりげなくしたことが、どんなふうに役に立ったのかを知りたい人。お礼を言いそびれたことがあるなら、少し時間がたった今でも十分に響きます。'],
+ ['「こないだ教えてくれたの、すごくよかった」','好きなものを覚えていてもらえると、じんわりうれしくなる人だよ。気に入ったところをひとつ添えると、次は一緒に、という話も出やすくなるよ。'],
+ ['「これ、あなたならどうする？」','あの人にとって、自分の考えに興味を持ってもらえるのはうれしいこと。答えを聞いたら、あなたの意見も返してみて。違いがそのまま話の種になるよ。'],
+ ['「あのとき、そばにいてくれて心強かった」','さりげなくしたことが、どんなふうに役に立ったのかを知りたい人。お礼を言いそびれたことがあるなら、少し時間がたった今でも十分に響くよ。'],
  ['「そういうところ、すごく好き」','あの人には、心が動いたそのときに伝えるのがいちばん。どんなところに惹かれたのか、照れずにあなたの言葉で褒めてみて。'],
- ['「そこまで気づいてくれたの、うれしかった」','手間をかけても、自分からはなかなか言わない人です。小さな気遣いをひとつ取り上げると、ちゃんと見ていてくれたんだと伝わります。'],
- ['「一緒に選ぶと、こんなに楽しいんだね」','相手が楽しめているか気になる人。迷う時間も含めて楽しかったと伝えてみて。次は、あの人自身の好みも聞かせてくれそうです。'],
+ ['「そこまで気づいてくれたの、うれしかった」','手間をかけても、自分からはなかなか言わない人だよ。小さな気遣いをひとつ取り上げると、ちゃんと見ていてくれたんだと伝わるよ。'],
+ ['「一緒に選ぶと、こんなに楽しいんだね」','相手が楽しめているか気になる人。迷う時間も含めて楽しかったと伝えてみて。次は、あの人自身の好みも聞かせてくれそう。'],
  ['「この話、あなたに聞いてほしかった」','あの人に響くのは、ほかの誰でもなく自分を選んでくれたと感じる言葉。ふたりでゆっくり話せるときに、あなたの本音を少しだけ聞かせてみて。'],
- ['「今度、一緒に初めての場所に行かない？」','まだ知らないものに心が弾む人です。行ってみたい場所をひとつ挙げて、そこで何をしたいかはふたりで考えてみて。'],
- ['「ずっと続けてるところ、尊敬してる」','周りが結果に注目するときこそ、そこまでの頑張りに触れてみて。普段なかなか人に話さない苦労も、あなたには打ち明けたくなりそうです。'],
- ['「その発想、どこから来たの？ もっと聞きたい」','独自の考えを面白がってくれる人には、つい話が長くなりそう。わからないところは素直に聞くほうが、ふたりらしい話に広がります。'],
- ['「これを見たら、あなたを思い出したよ」','ふとした瞬間に自分を思い浮かべてもらえると、心が温まる人です。好きそうな景色や音楽に出会ったら、そのときの気持ちを短く添えてみて。']
+ ['「今度、一緒に初めての場所に行かない？」','まだ知らないものに心が弾む人だよ。行ってみたい場所をひとつ挙げて、そこで何をしたいかはふたりで考えてみて。'],
+ ['「ずっと続けてるところ、尊敬してる」','周りが結果に注目するときこそ、そこまでの頑張りに触れてみて。普段なかなか人に話さない苦労も、あなたには打ち明けたくなりそう。'],
+ ['「その発想、どこから来たの？ もっと聞きたい」','独自の考えを面白がってくれる人には、つい話が長くなりそう。わからないところは素直に聞くほうが、ふたりらしい話に広がるよ。'],
+ ['「これを見たら、あなたを思い出したよ」','ふとした瞬間に自分を思い浮かべてもらえると、心が温まる人だよ。好きそうな景色や音楽に出会ったら、そのときの気持ちを短く添えてみて。']
 ];
 const pairAdvice=[
- '似たところが多いぶん、「きっと同じ気持ち」と思い込みがち。ふたりで何かを決めるときは、いつものことでも「今日はどうしたい？」と聞くと、新しい一面が見えてきます。',
+ '似たところが多いぶん、「きっと同じ気持ち」と思い込みがち。ふたりで何かを決めるときは、いつものことでも「今日はどうしたい？」と聞くと、新しい一面が見えてくるよ。',
  '同じことを楽しんでいても、気持ちが盛り上がる瞬間には少しずれがありそう。すぐに返事がなくても、あとから相手がその話をもう一度持ち出すかに注目してみて。',
- '気軽に話せるぶん、せっかくの好意も冗談に紛れがちです。ふたりで過ごしたいときには、「今度はふたりで」とひと言添えると、気持ちがまっすぐ届きます。',
- '喜ばせたくて先回りしたことが、相手のやりたかったことと重なるかも。「ここは任せてもいい？」と役割をひとつ譲ると、相手の張り切る顔が見られそうです。',
+ '気軽に話せるぶん、せっかくの好意も冗談に紛れがち。ふたりで過ごしたいときには、「今度はふたりで」とひと言添えると、気持ちがまっすぐ届くよ。',
+ '喜ばせたくて先回りしたことが、相手のやりたかったことと重なるかも。「ここは任せてもいい？」と役割をひとつ譲ると、相手の張り切る顔が見られそう。',
  '居心地がいいと、誘う役も聞き役もいつの間にか同じ人に。いつも誘われる側なら、今度は自分から。誘う側なら、あの人が行きたい場所を聞いてみて。',
- '好意の表し方に違いが出やすいふたり。言葉を待っていると、小さな気遣いを見落とすことも。「そうしてくれるとうれしい」と伝え合うのが近道です。',
- '相手の意見がはっきりしているほど、自分が合わせればいいと思うことがありそう。まずは小さな希望をひとつ伝えて。違いを楽しめるのがふたりの魅力です。'
+ '好意の表し方に違いが出やすいふたり。言葉を待っていると、小さな気遣いを見落とすことも。「そうしてくれるとうれしい」と伝え合うのが近道だよ。',
+ '相手の意見がはっきりしているほど、自分が合わせればいいと思うことがありそう。まずは小さな希望をひとつ伝えて。違いを楽しめるのがふたりの魅力だよ。'
 ];
 function todayInJapan(){
  const now=new Date(Date.now()+9*3600000);
@@ -71,9 +71,9 @@ function pairReading(a,b){
  const aspect=Math.round(separation/30);
  let body=story;
  if(score>=90){
-  if(aspect===0)body+='気持ちが動く瞬間が似ていて、どちらかが一歩踏み出すと、もう一方も自然に応じやすいふたりです。';
-  else if(aspect===2)body+='ふたりの強みは、ひとりの何げないひと言をもうひとりが拾って、次の楽しみに変えていけるところです。';
-  else body+='心を許すほど、無理に相手に合わせなくても自分らしくいられることが、この恋の大きな魅力です。';
+  if(aspect===0)body+='気持ちが動く瞬間が似ていて、どちらかが一歩踏み出すと、もう一方も自然に応じやすいふたりだよ。';
+  else if(aspect===2)body+='ふたりの強みは、ひとりの何げないひと言をもうひとりが拾って、次の楽しみに変えていけるところだよ。';
+  else body+='心を許すほど、無理に相手に合わせなくても自分らしくいられることが、この恋の大きな魅力だよ。';
  }
  return {...signs,score,title:strength,body,quote,hint,care:pairAdvice[aspect],
   careHeading:'すれ違いを防ぐには',quoteHeading:'あの人に響くひと言'};
@@ -135,34 +135,29 @@ function resetOutlook(){
  resultPair.hidden=true;
  currentPair=null;
  $('#duoOutlook').replaceChildren();
- $('#ownDate').textContent=$('#otherDate').textContent='';
+ $('#pairStart').hidden=false;
  $('#pairError').textContent='';
 }
 function syncPairBirthday(){
- if(ownBirthday.month.value===m.value&&ownBirthday.day.value===d.value)return;
- ownBirthday.clear();
- ownBirthday.set(m.value,d.value);
+ const year=yearInput.value;
+ if(ownBirthday.year.value===year&&ownBirthday.month.value===m.value&&ownBirthday.day.value===d.value)return;
+ ownBirthday.set(m.value,d.value,year);
  resetOutlook();
 }
 $('#birthday').addEventListener('change',syncPairBirthday);
 $('#birthday').addEventListener('rankpicked',syncPairBirthday);
-yearInput.addEventListener('change',()=>{
- if(ownBirthday.month.value!==m.value||ownBirthday.day.value!==d.value)return;
- ownBirthday.set(m.value,d.value,yearInput.value);
- resetOutlook();
-});
 pairForm.addEventListener('change',resetOutlook);
 pairForm.addEventListener('submit',event=>{
  event.preventDefault();
  resetOutlook();
  if(!pairForm.reportValidity())return;
  if(typeof Astronomy==='undefined'){
-  $('#pairError').textContent='星の計算に必要なデータを読み込めませんでした。ページを再読み込みしてください。';
+  $('#pairError').textContent='星のデータを読み込めなかったよ。ページを開き直してね。';
   return;
  }
  const own=ownBirthday.read(),other=otherBirthday.read();
  if(!own||!other){
-  $('#pairError').textContent='ふたりの生年月日と性別を確認してください。';
+  $('#pairError').textContent='ふたりの生年月日と性別をもう一度確認してね。';
   return;
  }
  const pair=pairReading(own.chart,other.chart);
@@ -170,60 +165,72 @@ pairForm.addEventListener('submit',event=>{
  const years=coupleOutlook(pairTransit(own.chart),pairTransit(other.chart),score,pair.tag);
  // Only these display fields are used for the share poster.
  currentPair={score,years,title:pair.title,own:pair.own,partner:pair.partner};
- $('#duoOutlook').replaceChildren(...years.map(flowPanel));
+ $('#duoOutlook').replaceChildren(...years.slice().reverse().map(flowPanel));
  const person=other.gender==='female'?'彼女':other.gender==='male'?'彼':'あの人';
  const address=text=>text.replaceAll('あの人',person);
- const label=(name,info)=>name+(genderTitle[info.gender]?'（'+genderTitle[info.gender]+'）':'')+'\n'+info.date;
- const fields={pairNumber:score,ownDate:label('あなた',own),otherDate:label('お相手',other),ownSign:pair.own,otherSign:pair.partner,
+ const shortDate=f=>f.month.value+'月'+f.day.value+'日';
+ const [past,next]=pairOpeningFor(pair.tag,score,years.find(f=>f.year===2027).peak.month);
+ const fields={
+  pairLast:address(past),pairNext:address(next),
+  pairDates:shortDate(ownBirthday)+' × '+shortDate(otherBirthday),
+  pairNumber:score, pairSigns:pair.own+' × '+pair.partner+'の相性',pairBand:bandLabel(score),
   pairTitle:pair.title,pairBody:address(pair.body),pairCareHeading:pair.careHeading,pairCare:address(pair.care),
   pairQuoteHeading:address(pair.quoteHeading),pairQuote:pair.quote,pairHint:address(pair.hint)};
  for(const [id,value] of Object.entries(fields))$('#'+id).textContent=value;
+ $('#pairStart').hidden=true;
  resultPair.hidden=false;
- $('#pairTitle').focus({preventScroll:true});
- resultPair.scrollIntoView({block:'start'});
+ revealPairInk(resultPair);
+ $('#pairOpening').focus({preventScroll:true});
+ $('#aisho').scrollIntoView({block:'start'});
 });
+function bandLabel(score){
+ return score>=90?'自然に惹かれ合うふたり':score>=80?'一緒にいるほど心地いいふたり':score>=60?'違いを楽しめる、補い合うふたり':'歩み寄るほど分かり合えるふたり';
+}
 pairForm.querySelector('.loveButton').disabled=false;
 $('#editPair').addEventListener('click',()=>{
- otherBirthday.clear();
  resetOutlook();
- otherBirthday.year.focus({preventScroll:true});
+ $('#aisho').focus({preventScroll:true});
  $('#aisho').scrollIntoView({block:'start'});
 });
 
 function flowPanel(flow){
  const {year,months,peak}=flow;
  const panel=document.createElement('section');
- const tone=year===2026?'violet':'pink';
- panel.className='duoPanel '+tone;
+ panel.className='duoPanel';
  const label=months.map(m=>m.month+'月'+(m.top?'★':'')).join('、');
  const dots=months.map((entry,i)=>[12+i*24,110-entry.level*94]);
  const points=dots.map(p=>p.join(',')).join(' ');
- const fillID='wash'+year;
  const overview=`<p class="duoOverview">${flow.summary}</p>`;
  const monthReading=(m,kind)=>`<div class="${kind}"><h5><b>${m.month}月</b>${m.title}${m.top?'<em aria-label="注目月">★</em>':''}</h5><p>${m.text}</p></div>`;
  const forecast=year===2027;
- const star=(x,y)=>'<path d="M0 -8 2.5 -2.6 8 -2 4 2 5 7.5 0 4.8 -5 7.5 -4 2 -8 -2 -2.5 -2.6Z" transform="translate('+x+' '+y+')" fill="#f8c757" stroke="#8b5112" stroke-width=".85"/>';
+ const star=(x,y)=>'<path d="M0 -8 2.5 -2.6 8 -2 4 2 5 7.5 0 4.8 -5 7.5 -4 2 -8 -2 -2.5 -2.6Z" transform="translate('+x+' '+y+')" fill="#C9A44C" stroke="#4A2B7C" stroke-width="1.25"/>';
  panel.innerHTML=`
   <h4><b>${year}年</b>${year===2026?'の振り返り':'の予報'}</h4>
-  ${forecast?forecastSteps(flow).map(m=>monthReading(m,'duoStep')).join(''):overview}
   <figure>
    <svg class="duoPlot" viewBox="0 0 288 118" role="img" aria-label="${year}年の恋の流れ。星の月は${flow.highlights.join('月、')}月。最も心が通いやすいのは${peak.month}月。">
-    <defs><linearGradient id="${fillID}" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".23"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
-    <path d="M12 22H276M12 51H276M12 80H276M12 109H276" fill="none" stroke="#e9e1ea" stroke-dasharray="2 3"/>
-    <polygon points="12,110 ${points} 276,110" fill="url(#${fillID})"/>
-    <polyline points="${points}" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6" fill="none"/>
+    <path d="M12 22H276M12 51H276M12 80H276M12 109H276" fill="none" stroke="#D9A7F2" stroke-dasharray="2 3"/>
+    <polyline vector-effect="non-scaling-stroke" points="${points}" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"/>
     ${dots.map(([x,y],i)=>months[i].top?star(x,y):'').join('')}
    </svg>
    <figcaption aria-label="${label}">${months.map(m=>'<span'+(m.top?' class="focusMonth"':'')+'>'+m.month+'</span>').join('')}</figcaption>
   </figure>
-  ${forecast?overview:`<div class="duoPeak"><b>${peak.month}月</b><strong>${peak.title}</strong></div>
-  <p class="peakText">${peak.text}</p>`}
+  ${overview}
+  ${forecast?forecastSteps(flow).map(m=>monthReading(m,'duoStep')).join(''):''}
   <details>
    <summary><span>${year}年の12か月を読む</span><span>月ごとの鑑定を閉じる</span></summary>
    ${months.map(m=>monthReading(m,'duoRow')).join('')}
   </details>`;
  const details=panel.querySelector('details');
- const peakText=panel.querySelector('.peakText');
- if(peakText)details.ontoggle=()=>{peakText.hidden=details.open};
+ if(!forecast){
+  const rows=[...details.querySelectorAll('.duoRow')];
+  const earlier=document.createElement('div');
+  earlier.id='earlierPair';earlier.hidden=true;earlier.append(...rows.slice(0,9));
+  const reveal=document.createElement('button');
+  reveal.type='button';reveal.setAttribute('aria-controls',earlier.id);
+  const toggle=open=>{earlier.hidden=!open;reveal.setAttribute('aria-expanded',String(open));reveal.textContent=open?'1〜9月を閉じる':'1〜9月も読む'};
+  reveal.onclick=()=>toggle(earlier.hidden);toggle(false);
+  details.replaceWith(reveal,earlier,...rows.slice(9));
+ }
+
  return panel;
 }
